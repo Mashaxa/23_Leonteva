@@ -45,7 +45,7 @@ public class OnboardingActivity extends AppCompatActivity {
         tvSkip.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(OnboardingActivity.this, LoginActivity.class));
+                startActivity(new Intent(OnboardingActivity.this, MainActivity.class));
                 finish();
             }
         });

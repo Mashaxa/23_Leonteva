@@ -12,9 +12,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navOptions
 
-// Цвета из макета (будут доступны во всех файлах)
-val BluePrimary = Color(0xFF4C8CFF)
+// Цвета из макета
+val BluePrimary = Color(0xFF2B7BF6) // Обновлен синий под новый экран
 val BlueLight = Color(0xFFD0D9FF)
 val GrayText = Color(0xFF9E9E9E)
 
@@ -39,5 +40,16 @@ fun AppNavigation() {
         composable("email_code") { EmailCodeScreen(navController) }
         composable("create_password") { CreatePasswordScreen(navController) }
         composable("create_card") { CreateCardScreen(navController) }
+
+        // ДОБАВЛЕН НОВЫЙ ЭКРАН - ГЛАВНОЕ МЕНЮ
+        composable("main") {
+            MainScreen(
+                onBackToLogin = {
+                    navController.navigate("login") {
+                        popUpTo("main") { inclusive = true }
+                    }
+                }
+            )
+        }
     }
 }

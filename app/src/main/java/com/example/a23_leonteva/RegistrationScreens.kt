@@ -56,7 +56,6 @@ fun CreatePasswordScreen(navController: NavController) {
                 Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                     row.forEach { key ->
                         if (key == "⌫") {
-                            // ИСПРАВЛЕНИЕ 1: Убрали иконку Backspace, поставили обычный текст (работает 100%)
                             Box(
                                 modifier = Modifier
                                     .size(64.dp)
@@ -109,7 +108,8 @@ fun CreateCardScreen(navController: NavController) {
     ) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text("Создание карты\nпациента", fontSize = 22.sp, fontWeight = FontWeight.Bold)
-            TextButton(onClick = { /* Пропустить */ }) { Text("Пропустить", color = BluePrimary) }
+            // ✅ ИЗМЕНЕНИЕ 1: Добавлен переход на главный экран по кнопке "Пропустить"
+            TextButton(onClick = { navController.navigate("main") }) { Text("Пропустить", color = BluePrimary) }
         }
         Text("Без карты пациента вы не сможете заказать анализы.", color = GrayText, fontSize = 12.sp)
         Text("В картах пациентов будут храниться результаты...", color = GrayText, fontSize = 12.sp)
@@ -137,7 +137,7 @@ fun CreateCardScreen(navController: NavController) {
             )
         }
 
-        // ИСПРАВЛЕНИЕ 2: Убрали капризный DropdownMenu и заменили на простые кнопки
+        // Кнопки для выбора пола (вместо DropdownMenu)
         Text("Пол", fontSize = 14.sp, color = Color.Gray, modifier = Modifier.padding(bottom = 8.dp))
         Row(
             modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp),
@@ -160,8 +160,9 @@ fun CreateCardScreen(navController: NavController) {
             }
         }
 
+        // ✅ ИЗМЕНЕНИЕ 2: Добавлен переход на главный экран по кнопке "Создать"
         Button(
-            onClick = { /* Экран завершён */ },
+            onClick = { navController.navigate("main") },
             enabled = isFormFilled,
             modifier = Modifier.fillMaxWidth().height(56.dp),
             shape = RoundedCornerShape(12.dp),
